@@ -14,8 +14,8 @@
 class Nixenv < Formula
   desc "Per-project dev containers sharing one pinned Nix store"
   homepage "https://github.com/rande/nixenv"
-  url "https://github.com/rande/nixenv/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "7686360ede5184a0650ccafc4b715671da78ce9e1341f7b37c93080f0559a953"
+  url "https://github.com/rande/nixenv/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "7eedb5649cc7c0e1cd227b87e4ec9492799babef5efc29ae6c746bdb56c683c0"
   license "GPL-3.0-or-later"
   head "https://github.com/rande/nixenv.git", branch: "main"
 
@@ -52,8 +52,8 @@ class Nixenv < Formula
     assert_match "Usage:", shell_output("#{bin}/nixenv --help")
 
     # The shipped templates must be the real thing, not an empty directory.
-    assert_predicate pkgshare/"templates/windmill.nix", :exist?
-    assert_match "nixenv:description", (pkgshare/"templates/windmill.nix").read
+    assert_predicate pkgshare/"templates/wordpress.nix", :exist?
+    assert_match "nixenv:description", (pkgshare/"templates/wordpress.nix").read
 
     # Without an engine nixenv must fail cleanly rather than hang or crash.
     output = shell_output("#{bin}/nixenv status 2>&1", 1)
